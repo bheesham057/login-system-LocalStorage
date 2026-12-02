@@ -4,163 +4,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit -- Page</title>
+    <meta name="theme-color" content="#10172b">
+    <title>Edit profile · Lumina</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/update.css">
 </head>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="css/update.css">
-<link rel="stylesheet" href="css/main.css">
 
-<body>
-    <nav class="navbar navbar-expand-lg bg-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="home.html">Login system</a>
+<body class="app-page">
+    <nav class="navbar navbar-expand-lg app-navbar">
+        <div class="container-fluid app-nav-container">
+            <a class="navbar-brand" href="home.html">
+                <span class="brand-mark"><i class="bi bi-stars"></i></span>
+                <span>Lumina<span class="brand-period">.</span></span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="home.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">TODOs List</a>
-                    </li>
+                <ul class="navbar-nav me-auto app-nav-links">
+                    <li class="nav-item"><a class="nav-link" href="home.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-check2-square" aria-hidden="true"></i> TODOs List</a></li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Dropdown
-                        </a>
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-three-dots" aria-hidden="true"></i> More</a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="#">Action</a></li>
                             <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
+                            <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="#">Something else here</a></li>
                         </ul>
                     </li>
                 </ul>
-                <!-- notification -->
-                <div class="notification">
-                    <div class="noti" style="margin-right: 2pc; margin-top: -2px; cursor: pointer;"><img width="23"
-                            src="assets/image/notification_icon.png" onclick="show()" alt="">
+                <div class="nav-actions">
+                    <div class="notification">
+                        <button class="icon-action noti" type="button" onclick="show()" aria-label="Toggle notifications" aria-controls="box" aria-expanded="false">
+                            <i class="bi bi-bell" aria-hidden="true"></i><span class="notification-indicator"></span>
+                        </button>
+                        <div class="notification_box" id="box" style="display: none;">
+                            <div class="notification-heading"><span>Notifications</span><span class="notification-count">3 new</span></div>
+                            <div class="notification_1"><span class="notification-icon"><i class="bi bi-stars"></i></span><span><strong>Welcome to Lumina</strong><small>Your personal space is ready.</small></span></div>
+                            <hr id="margin-0">
+                            <div class="notification_1"><span class="notification-icon"><i class="bi bi-person-check"></i></span><span><strong>Profile is yours</strong><small>Make it feel like home.</small></span></div>
+                            <div class="notification_1"><span class="notification-icon"><i class="bi bi-shield-check"></i></span><span><strong>Saved on this device</strong><small>Your details stay in this browser.</small></span></div>
+                        </div>
                     </div>
-                    <div class="notification_box" id="box">
-                        <div class="notification_1">Box-1</div>
-                        <hr id="margin-0">
-                        <div class="notification_1">Box-2</div>
-                        <div class="notification_1">Box-3</div>
+                    <div class="dropdown user-menu">
+                        <span class="user-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="user_name">Account</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a href="profile.html" class="dropdown-item"><i class="bi bi-person-vcard"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-sliders"></i> Action</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-three-dots"></i> Another action</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button class="btn button_logout" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</button></li>
+                        </ul>
                     </div>
                 </div>
-                <!-- DropDown -->
-                <li class="nav-item dropdown">
-                    <img src="assets/image/user_icon.png" width="16" alt="">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                        aria-expanded="false" id="user_name">
-                        Dropdown
-                    </a>
-                    <ul class="dropdown-menu mr-5">
-                        <li><a href="profile.html" class="dropdown-item">Profile</a></li>
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li><a class="dropdown-item" href="#">Another action</a></li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <li> <button class="btn btn-danger button_logout" onclick="logout()"><img
-                                    src="assets/image/log-out.png" width="22px" alt="">Logout</button>
-                        </li>
-                    </ul>
-                </li>
             </div>
         </div>
     </nav>
 
-    <div class="container my-4">
-        <div class="container rounded bg-white mt-5 mb-5">
-            <div class="row">
-                <div class="col-md-3 border-right">
-                    <div class="d-flex flex-column align-items-center text-center p-3 py-5"><img
-                            class="rounded-circle mt-5" width="150px" src="assets/image/person.png"><span
-                            class="font-weight-bold" id="getName">Edogaru</span><span class="text-black-50"
-                            id="getEmail">edogaru@mail.com.my</span><span> </span></div>
+    <main class="container profile-layout edit-layout">
+        <header class="page-intro">
+            <span class="eyebrow"><span class="status-dot"></span> MAKE IT YOURS</span>
+            <h1>Edit your profile.</h1>
+            <p>Keep your account details up to date whenever you need.</p>
+        </header>
+        <section class="profile-surface edit-surface">
+            <aside class="profile-identity edit-identity">
+                <div class="profile-avatar-wrap">
+                    <img class="profile-avatar" src="assets/image/person.png" alt="Profile avatar">
+                    <span class="avatar-online" aria-label="Active"></span>
                 </div>
-                <div class="col-md-5 border-right">
-                    <div class="p-3 py-5">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h4 class="text-right">Profile Edit</h4>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-md-6"><label class="labels" for="name">Name</label>
-                                <input type="text" class="form-control" placeholder="username" value="" id="name">
-                                <p class="error" id="nameErorr"></p>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="labels" for="surname">Surname</label><input type="text"
-                                    class="form-control" value="" placeholder="surname" id="surname">
-                                <p class="error" id="surnameError"></p>
-
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-md-12"><label class="labels" for="mobileNum">Mobile Number</label><input
-                                    type="number" class="form-control" placeholder="enter phone number" id="mobileNum"
-                                    value="">
-                                <p class="error" id="mobileNumError"></p>
-
-                            </div>
-                            <div class="col-md-12"><label class="labels" for="address">Address</label><input type="text"
-                                    class="form-control" placeholder="enter address" id="address" value="">
-                                <p class="error" id="addressError"></p>
-
-                            </div>
-                            <div class="col-md-12"><label class="labels" for="PostCode">Postcode</label><input
-                                    type="number" class="form-control" placeholder="enter postal code" id="PostCode"
-                                    value="">
-                                <p class="error" id="postCodeError"></p>
-
-                            </div>
-
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-md-12"><label class="labels" for="stateRegion">State/Region</label><input
-                                    type="text" class="form-control" value="" placeholder="state" id="stateRegion">
-                                <p class="error" id="stateError"></p>
-                            </div>
-                        </div>
+                <span class="profile-name" id="getName">Edogaru</span>
+                <span class="profile-email" id="getEmail">edogaru@mail.com.my</span>
+                <div class="identity-divider"></div>
+                <span class="identity-caption"><i class="bi bi-pencil-square" aria-hidden="true"></i> Edit account details</span>
+                <p class="edit-hint">Changes are saved to this browser when you update your profile.</p>
+            </aside>
+            <div class="profile-details edit-details">
+                <div class="section-heading edit-heading">
+                    <div>
+                        <span class="form-kicker">ACCOUNT SETTINGS</span>
+                        <h2>Personal details</h2>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="p-3 py-5">
-                        <br><br>
-                        <div class="col-md-12 my-1"><label class="labels" for="email_Id">Email Id</label><input
-                                type="email" class="form-control" placeholder="enter email id" required id="email_Id"
-                                value="">
-                            <p class="error" id="emailError"></p>
-
-                        </div> <br>
-                        <div class="col-md-12"><label class="labels" for="Pass">Password</label><input type="text"
-                                class="form-control" placeholder="Enter New Password" id="Pass" value="">
-                            <p class="error" id="PassError"></p>
-
-                        </div>
+                <div class="edit-form-grid">
+                    <div class="edit-field"><label class="form-label labels" for="name">Name</label>
+                        <input type="text" class="form-control" placeholder="Your name" value="" id="name">
+                        <p class="error" id="nameErorr"></p>
                     </div>
-                    <div class="mt-3 text-center" style="margin-bottom: 50px;">
-                        <button class="btn btn-danger px-6" type="button" onclick="reset()">Reset</button>
-                        <button class="btn btn-primary profile-button" type="button" onclick="update()">Update
-                            Profile</button>
+                    <div class="edit-field"><label class="form-label labels" for="surname">Surname</label>
+                        <input type="text" class="form-control" value="" placeholder="Your surname" id="surname">
+                        <p class="error" id="surnameError"></p>
                     </div>
+                    <div class="edit-field"><label class="form-label labels" for="mobileNum">Mobile number</label>
+                        <input type="number" class="form-control" placeholder="Enter phone number" id="mobileNum" value="">
+                        <p class="error" id="mobileNumError"></p>
+                    </div>
+                    <div class="edit-field"><label class="form-label labels" for="address">Address</label>
+                        <input type="text" class="form-control" placeholder="Enter address" id="address" value="">
+                        <p class="error" id="addressError"></p>
+                    </div>
+                    <div class="edit-field"><label class="form-label labels" for="PostCode">Postcode</label>
+                        <input type="number" class="form-control" placeholder="Enter postal code" id="PostCode" value="">
+                        <p class="error" id="postCodeError"></p>
+                    </div>
+                    <div class="edit-field"><label class="form-label labels" for="stateRegion">State / region</label>
+                        <input type="text" class="form-control" value="" placeholder="Enter state or region" id="stateRegion">
+                        <p class="error" id="stateError"></p>
+                    </div>
+                    <div class="edit-field"><label class="form-label labels" for="email_Id">Email address</label>
+                        <input type="email" class="form-control" placeholder="Enter email address" required id="email_Id" value="">
+                        <p class="error" id="emailError"></p>
+                    </div>
+                    <div class="edit-field"><label class="form-label labels" for="Pass">Password</label>
+                        <input type="text" class="form-control" placeholder="Enter new password" id="Pass" value="">
+                        <p class="error" id="PassError"></p>
+                    </div>
+                </div>
+                <div class="edit-actions">
+                    <button class="btn reset-button" type="button" onclick="reset()"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
+                    <button class="btn profile-button" type="button" onclick="update()"><i class="bi bi-check2" aria-hidden="true"></i> Update profile</button>
                 </div>
             </div>
-        </div>
-    </div>
-    </div>
-    </div>
-    <script src="js/main.js"></script>
+        </section>
+    </main>
 
+    <script src="js/main.js"></script>
     <script src="js/update.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
